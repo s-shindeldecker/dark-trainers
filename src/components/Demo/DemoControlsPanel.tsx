@@ -5,11 +5,12 @@ import { useUser } from '../../context/UserContext';
 import { useExposureLog } from '../../context/ExposureLog';
 import { useServerSearchLog } from '../../context/ServerSearchLog';
 import { LD_SERVER_FLAGS } from '../../lib/ldFlagKeys';
-import { STANDARD_ROSTER, VIP_ROSTER } from '../../types/darktrainers';
+import { GRID_CTA_FIXTURE_ROSTER, STANDARD_ROSTER, VIP_ROSTER } from '../../types/darktrainers';
 import { generateRandomStandardUser, generateRandomVipUser } from '../../lib/generateRandomUser';
 import { MemberBadge } from '../Member/MemberBadge';
 import { GuardedReleaseSection, useTrafficSimulator } from './GuardedReleaseControls';
 import { regressionLabel } from './trafficSim';
+import { GridCtaDecisionSection } from './GridCtaDecisionSection';
 
 const Panel = styled.aside`
   position: fixed;
@@ -24,6 +25,9 @@ const Panel = styled.aside`
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
   font-size: 0.8rem;
   color: #a3a3a3;
+  /* The panel grew a grid-decision section; keep it on screen. */
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
 `;
 
 const Label = styled.div`
@@ -280,6 +284,8 @@ export function DemoControlsPanel() {
     if (std) return setRandomStandard(std);
     const vip = VIP_ROSTER.find((u) => u.key === key);
     if (vip) return setRandomVip(vip);
+    const fixture = GRID_CTA_FIXTURE_ROSTER.find((u) => u.key === key);
+    if (fixture) return setRandomStandard(fixture);
   };
   const rosterValue = user.anonymous ? '' : user.key;
 
@@ -340,6 +346,13 @@ export function DemoControlsPanel() {
               </optgroup>
               <optgroup label="VIP">
                 {VIP_ROSTER.map((u) => (
+                  <option key={u.key} value={u.key}>
+                    {u.name}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Grid CTA program (from 10% snapshot)">
+                {GRID_CTA_FIXTURE_ROSTER.map((u) => (
                   <option key={u.key} value={u.key}>
                     {u.name}
                   </option>
@@ -441,6 +454,7 @@ export function DemoControlsPanel() {
             </Hint>
           )}
         </ExposureSection>
+        <GridCtaDecisionSection />
         <GuardedReleaseSection sim={sim} />
       </Panel>
       )}

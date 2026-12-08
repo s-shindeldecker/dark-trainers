@@ -109,6 +109,19 @@ export const LD_SERVER_FLAGS = {
    * read that, never the flag.
    */
   searchRankingAlgorithm: 'search-ranking-algorithm',
+  /**
+   * String flag: program gate for the grid CTA experiment.
+   * 'holdout' (segment `demo-program-holdout`, a fixed 2% of user keys) |
+   * 'enter' | 'outside_ramp' (default/off). Evaluated only in
+   * server/routes/grid-cta.ts, before grid-cta-copy. Client-side availability OFF.
+   */
+  gridCtaGate: 'grid-cta-gate',
+  /**
+   * String flag: 'control' | 'treatment' product-grid card CTA copy. Evaluated
+   * only in server/routes/grid-cta.ts, and only after the gate returns 'enter'.
+   * The served copy comes back on the route's response — read that, never the flag.
+   */
+  gridCtaCopy: 'grid-cta-copy',
 } as const;
 
 export const DEFAULT_CHECKOUT_VIP_BANNER = {

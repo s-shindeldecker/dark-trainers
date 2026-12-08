@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   type AppUser,
   type IdentifiedUserProfile,
@@ -7,6 +7,7 @@ import {
   newAnonymousKey,
 } from '../types/darktrainers';
 import { getOrCreateLdSessionKey, rotateLdSessionKey } from '../lib/ldSessionKey';
+import { clearPersistedPersona, persistPersona, readPersistedPersona } from '../lib/personaStorage';
 
 export type AuthState = {
   user: AppUser;
@@ -54,11 +55,21 @@ const anonymousProfile = (): AppUser => ({
 export const UserProvider = ({ children }: { children: ReactNode }) => {
   const clearCartRef = useRef<(() => void) | null>(null);
   const [sessionKey, setSessionKey] = useState(() => getOrCreateLdSessionKey());
-  const [authState, setAuthState] = useState<AuthState>({
-    user: anonymousProfile(),
-  });
+  // A refresh restores the persisted persona (same tab/browser session only —
+  // see lib/personaStorage.ts); otherwise start as Guest.
+  const [authState, setAuthState] = useState<AuthState>(() => ({
+    user: readPersistedPersona() ?? anonymousProfile(),
+  }));
 
   const { user } = authState;
+
+  // Mirror the current persona to storage: identified → persist, Guest → clear.
+  // Every persona transition (roster, random, upgrade, Guest/logout) goes
+  // through authState, so this one effect covers them all.
+  useEffect(() => {
+    if (user.anonymous) clearPersistedPersona();
+    else persistPersona(user);
+  }, [user]);
 
   const registerClearCart = useCallback((fn: () => void) => {
     clearCartRef.current = fn;
@@ -96,8 +107,10 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   // context. The reload also resets the persona to anonymous Guest (persona
   // isn't persisted), which is the intended "brand-new visitor" behavior for
   // re-rolling session-randomized experiments. rotateLdSessionKey persists the
-  // new key synchronously, so the reloaded page reads it back on init.
+  // new key synchronously, so the reloaded page reads it back on init. The
+  // persisted persona is cleared first so the reload still lands on Guest.
   const newSession = useCallback(() => {
+    clearPersistedPersona();
     rotateLdSessionKey();
     window.location.reload();
   }, []);

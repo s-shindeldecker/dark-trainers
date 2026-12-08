@@ -18,6 +18,9 @@ import { isIdentifiedUser } from '../types/darktrainers';
 import { useUser } from '../context/UserContext';
 import { userToApiContext } from '../context/LDContext';
 import { useServerSearchLog } from '../context/ServerSearchLog';
+import { useContextVersion } from '../context/ContextVersion';
+import { useGridCtaDecision, type GridCtaDecisionRecord } from '../context/GridCtaDecision';
+import { BASELINE_COPY, type GridCtaCopy } from '../lib/gridCtaCopy';
 
 /**
  * A product as returned by /api/search: the catalog shape, its rank score, and
@@ -238,6 +241,64 @@ export default function Products() {
   // land after a fast "limited" and show results for a query the box no longer
   // contains.
   const requestIdRef = useRef(0);
+
+  /**
+   * Grid CTA copy — decided on the server by POST /api/grid-cta
+   * (grid-cta-gate, then grid-cta-copy only on `enter`). The browser never reads
+   * either flag. Exactly one request per grid mount, per identity change
+   * (persona/session, signalled by contextVersion after LD identify), or per
+   * "Re-evaluate" click — never per card and never from the typeahead path.
+   *
+   * `lastDecisionKeyRef` collapses repeats for the same identity: the initial
+   * LD identify bumps contextVersion 0→1 without changing who the visitor is,
+   * and StrictMode re-runs the effect in dev; neither should fire a second
+   * decision (each one is a real exposure for an entered user).
+   */
+  const contextVersion = useContextVersion();
+  const gridCta = useGridCtaDecision();
+  const { record: recordGridCta, recordError: recordGridCtaError, nonce: gridCtaNonce, setGridMounted } = gridCta;
+  const [gridCtaCopy, setGridCtaCopy] = useState<GridCtaCopy>(BASELINE_COPY);
+  const lastDecisionKeyRef = useRef<string | null>(null);
+  const gridCtaRequestRef = useRef(0);
+  const apiUserContext = useMemo(() => userToApiContext(user), [user]);
+  const identityKey = useMemo(
+    () => JSON.stringify({ sessionKey, user: apiUserContext }),
+    [sessionKey, apiUserContext],
+  );
+
+  useEffect(() => {
+    setGridMounted(true);
+    return () => setGridMounted(false);
+  }, [setGridMounted]);
+
+  useEffect(() => {
+    const decisionKey = `${identityKey}#${gridCtaNonce}`;
+    if (lastDecisionKeyRef.current === decisionKey) return;
+    lastDecisionKeyRef.current = decisionKey;
+    // A new identity starts from baseline until its own decision arrives.
+    setGridCtaCopy(BASELINE_COPY);
+    const requestId = ++gridCtaRequestRef.current;
+    (async () => {
+      try {
+        const res = await fetch('/api/grid-cta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userContext: apiUserContext, sessionKey }),
+        });
+        const data = await res.json();
+        if (requestId !== gridCtaRequestRef.current) return;
+        if (!res.ok) throw new Error(data?.error ?? `status ${res.status}`);
+        setGridCtaCopy(data.copy ?? BASELINE_COPY);
+        recordGridCta(data as GridCtaDecisionRecord);
+      } catch (err) {
+        if (requestId !== gridCtaRequestRef.current) return;
+        // Baseline stays on screen; the panel shows the failure.
+        recordGridCtaError(err instanceof Error ? err.message : String(err));
+      }
+    })();
+    // contextVersion is a deliberate trigger: an LD identify re-checks the
+    // identity key (and fires only if it actually changed).
+  }, [contextVersion, identityKey, gridCtaNonce, apiUserContext, sessionKey, recordGridCta, recordGridCtaError]);
 
   /**
    * Drop-access state for the DEFAULT CATALOG GRID — the browser's own read of
@@ -510,6 +571,9 @@ export default function Products() {
               key={l.key}
               product={l.primary}
               purchasable={isDropProductPurchasable(l.primary, dropAccessState)}
+              // Default grid only: search results keep baseline copy so this
+              // experiment never mixes with search-ranking-algorithm.
+              ctaCopy={gridCtaCopy}
               line={
                 l.isSingle
                   ? undefined

@@ -39,3 +39,36 @@ export const ldClient: LDClient | null = LD_SDK_KEY
       ],
     })
   : null;
+
+/**
+ * When THIS process last received a changed `grid-cta-gate` config from the
+ * LaunchDarkly stream (null = no change seen since the instance started). Lets
+ * the demo panel show whether the instance that answered has the new ramp yet.
+ *
+ * Per-instance on serverless: each warm Vercel function instance has its own
+ * SDK, stream and copy of this value, and a fresh instance starts at null.
+ */
+let gridCtaGateConfigReceivedAt: string | null = null;
+export const instanceStartedAt = new Date().toISOString();
+
+// The SDK's initial data load also emits `update:<key>` for every flag. Only
+// count updates after initialization, so the timestamp means "a config CHANGE
+// arrived", not "the instance booted".
+let ldInitialized = false;
+ldClient
+  ?.waitForInitialization({ timeout: 10 })
+  .then(() => {
+    ldInitialized = true;
+  })
+  .catch(() => {
+    /* app.ts logs init failures; leave the signal unset */
+  });
+
+ldClient?.on('update:grid-cta-gate', () => {
+  if (!ldInitialized) return;
+  gridCtaGateConfigReceivedAt = new Date().toISOString();
+});
+
+export function getGridCtaGateConfigReceivedAt(): string | null {
+  return gridCtaGateConfigReceivedAt;
+}

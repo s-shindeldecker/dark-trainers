@@ -49,6 +49,7 @@ npm run dev:server
 |---|---|---|
 | Storefront (PLP / PDP / drops / cart / VIP upgrade) | `/products`, `/products/:id`, `/drops` | Flag-driven layout, sort, pricing, three-state drop entitlement, multi-context targeting |
 | Server-side search experiment | PLP search box → `POST /api/search` | Flag evaluated per request in Express; experiment on a backend service |
+| Grid CTA program holdout | `/products` grid CTAs → `POST /api/grid-cta` | Custom program holdout + percentage gate ahead of a Data Export–only experiment; stable ramping |
 | Hero content experiment | Homepage | LaunchDarkly × Contentful — LD picks the variation, Contentful supplies the content |
 | About page layout experiment + seasonal images | `/about` | Assigned default vs observed behavior; live, non-eventing image swap |
 | PDP customer-feedback note | Apex Low product pages | String flag as content; exposure deferred to the decision point |
@@ -61,6 +62,31 @@ npm run dev:server
 
 ### Server-side search experiment
 `POST /api/search` evaluates `search-ranking-algorithm` with the Node SDK on every request (`variationDetail` is both the decision and the experiment exposure) and ranks the catalog with one of three algorithms: `legacy-keyword` (control), `weighted-relevance`, or `personalized-affinity`. The same request applies the `ac26-drop-access` entitlement on the same context, fires `search_performed` / `search_zero_results` server-side, and returns the served arm as `_served` — the browser never evaluates this flag. Results are grouped by product line, one card per shared photo. Typeahead cadence is a separate client-side flag (`search-typeahead`) so request volume can't confound the ranking experiment. The demo controls panel shows the arm the server actually served.
+
+### Grid CTA program holdout (stable ramping)
+The CTA copy on the product grid's cards ("Shop the line" / "View drop" vs "See every colorway →" / "Get this pair →") is decided by `POST /api/grid-cta`, once per grid mount or identity change and never per card. Both flags are **server-only**; the browser never evaluates them.
+
+- **`demo-program-holdout`** (segment): a fixed 2% of `user` keys, a program-wide holdout.
+- **`grid-cta-gate`** (`holdout` | `enter` | `outside_ramp`): rule 1 sends the segment to `holdout`; rule 2 is the ramp, a percentage rollout by user key (`enter` vs `outside_ramp`). Off and fallthrough are both `outside_ramp`.
+- **`grid-cta-copy`** (`control` | `treatment`): experiment `grid-cta-copy-export` (Data Export only, randomized 50/50 on `user`).
+
+**Gate first, then experiment.** The route evaluates the gate, and only on `enter` evaluates `grid-cta-copy`. Guests (no user context), `held_out`, `outside_ramp` and gate errors get the baseline copy, and the experiment flag is never evaluated for them, so they send no experiment exposure. Bucketing is on the `user` key alone, so moving the ramp never changes who is held out or which arm an entered user has. The route flushes LD events before it responds.
+
+**In the demo panel**, the *Server decision* section shows the chain `gate → experiment → served`, the user key, and when the instance last received a gate change. **Re-evaluate** makes one fresh decision call. Use it after changing the ramp in LD, since the grid only re-asks on mount or persona change. The persona picker's *Grid CTA program (from 10% snapshot)* group has one user for each outcome. Their outcomes were read from the 10% snapshot, not chosen:
+
+| Persona | User key | Outcome at 10% |
+|---|---|---|
+| Grid CTA: held out | `fixture-user-060` | `held_out`, baseline |
+| Grid CTA: outside ramp | `fixture-user-001` | `outside_ramp`, baseline |
+| Grid CTA: control | `fixture-user-014` | `enter` → `control`, baseline |
+| Grid CTA: treatment | `fixture-user-011` | `enter` → `treatment`, new copy |
+
+**Ramp sequence: 10 → 50 → 0 → 50.** Change rule 2's rollout, then take a snapshot with `npx tsx scripts/bucket-snapshot.ts <label>` (200 fixture users; it sends real events; files go in [snapshots/](snapshots/)). Then diff the snapshots:
+- **10 → 50:** more users enter. Everyone who entered at 10% is still `enter` with the same arm, and the held-out users don't change.
+- **50 → 0:** every non-held-out user is `outside_ramp`, including 014 and 011. Held-out users stay `held_out`.
+- **0 → 50:** the same users as the first 50% run enter, with the same arms, so the two 50% snapshots should match exactly.
+
+Any change in a user's holdout status or arm between snapshots means something reshuffled. Tests: `npx tsx scripts/test-grid-cta.ts`.
 
 ### Hero content experiment (LaunchDarkly × Contentful)
 The homepage Hero reads `hero-content-experiment` (`control` | `benefit-led` | `drive-vip-signup` | `court-view`). The value is a key into a Contentful `launchDarklyFeatureFlag` entry whose `meta` map points at a `heroBanner` entry, fetched from the Contentful Content Delivery API ([src/lib/heroContent.ts](src/lib/heroContent.ts)). Targeting stays in LD; Contentful supplies content. Any Contentful failure falls back to static content. The exposure is recorded deliberately when the Hero mounts (`useFlagExposure`), and CTA clicks fire `hero_cta_click` tagged with the variation.
@@ -119,6 +145,7 @@ A flag-gated page (`/collectibles/card-creator`) that turns a free-text creature
 │   ├── routes/
 │   │   ├── card-creator.ts   # POST /api/card-creator (+ /art) — AI Config: togglemon-card-creator
 │   │   ├── search.ts         # POST /api/search, GET /api/search/info — flag: search-ranking-algorithm
+│   │   ├── grid-cta.ts       # POST /api/grid-cta — flags: grid-cta-gate → grid-cta-copy
 │   │   ├── search-lab.ts     # POST /api/search-lab — flag: ai-search-lab, AI Config: ai-search-lab-model
 │   │   ├── search-lab-click.ts # POST /api/search-lab/click — lab_result_clicked
 │   │   └── simulate.ts       # POST /api/simulate (flag evaluation for simulation)
@@ -206,6 +233,8 @@ Token usage, latency, and success/error are tracked per variation and surfaced i
 | `storefront-theme` | String | **Reserved** — nothing reads it yet |
 | `search-ranking-algorithm` | String | **Server-only.** Ranking arm for `/api/search` (`legacy-keyword` \| `weighted-relevance` \| `personalized-affinity`) |
 | `ai-search-lab` | Boolean | **Server-only.** Search lab path: keyword (off) or AI Config (on) |
+| `grid-cta-gate` | String | **Server-only.** Grid CTA program gate (`holdout` \| `enter` \| `outside_ramp`), evaluated first by `/api/grid-cta` |
+| `grid-cta-copy` | String | **Server-only.** Grid CTA experiment arm (`control` \| `treatment`); evaluated only when the gate says `enter` |
 
 See [FEATURE_FLAGS_GUIDE.md](FEATURE_FLAGS_GUIDE.md) for details on each flag. Flag keys are immutable and visible on the LD flag list — keep them vertical-generic, never named after a customer.
 

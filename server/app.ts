@@ -10,6 +10,7 @@ import { createSimulateRouter } from './routes/simulate.js';
 import { createSearchRouter } from './routes/search.js';
 import { createSearchLabRouter } from './routes/search-lab.js';
 import { createSearchLabClickRouter } from './routes/search-lab-click.js';
+import { createGridCtaRouter } from './routes/grid-cta.js';
 
 /**
  * Builds and returns the configured Express app. Shared by the local dev
@@ -52,6 +53,7 @@ export async function createApp() {
   app.use('/api/card-creator', createCardCreatorRouter(ldClient, aiClient));
   app.use('/api/simulate', createSimulateRouter(ldClient));
   app.use('/api/search', createSearchRouter(ldClient));
+  app.use('/api/grid-cta', createGridCtaRouter(ldClient));
   app.use('/api/search-lab/click', createSearchLabClickRouter(ldClient));
   app.use('/api/search-lab', createSearchLabRouter(ldClient));
 

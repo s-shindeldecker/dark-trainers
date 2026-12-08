@@ -1,0 +1,1013 @@
+{
+  "label": "10pct",
+  "taken_at": "2026-12-08T17:07:21.589Z",
+  "count": 200,
+  "tally": {
+    "outside_ramp": 169,
+    "enter/treatment": 15,
+    "enter/control": 12,
+    "held_out": 4
+  },
+  "users": [
+    {
+      "user_key": "fixture-user-001",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-002",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-003",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-004",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-005",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-006",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-007",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-008",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-009",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-010",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-011",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-012",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-013",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-014",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-015",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-016",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-017",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-018",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-019",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-020",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-021",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-022",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-023",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-024",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-025",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-026",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-027",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-028",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-029",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-030",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-031",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-032",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-033",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-034",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-035",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-036",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-037",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-038",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-039",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-040",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-041",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-042",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-043",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-044",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-045",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-046",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-047",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-048",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-049",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-050",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-051",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-052",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-053",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-054",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-055",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-056",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-057",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-058",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-059",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-060",
+      "gate_result": "held_out",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-061",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-062",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-063",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-064",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-065",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-066",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-067",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-068",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-069",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-070",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-071",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-072",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-073",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-074",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-075",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-076",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-077",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-078",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-079",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-080",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-081",
+      "gate_result": "held_out",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-082",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-083",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-084",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-085",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-086",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-087",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-088",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-089",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-090",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-091",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-092",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-093",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-094",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-095",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-096",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-097",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-098",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-099",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-100",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-101",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-102",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-103",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-104",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-105",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-106",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-107",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-108",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-109",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-110",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-111",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-112",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-113",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-114",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-115",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-116",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-117",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-118",
+      "gate_result": "held_out",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-119",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-120",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-121",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-122",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-123",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-124",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-125",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-126",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-127",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-128",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-129",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-130",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-131",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-132",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-133",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-134",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-135",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-136",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-137",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-138",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-139",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-140",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-141",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-142",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-143",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-144",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-145",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-146",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-147",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-148",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-149",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-150",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-151",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-152",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-153",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-154",
+      "gate_result": "held_out",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-155",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-156",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-157",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-158",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-159",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-160",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-161",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-162",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-163",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-164",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-165",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-166",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-167",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-168",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-169",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-170",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-171",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-172",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-173",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-174",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-175",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-176",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-177",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-178",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-179",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-180",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-181",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-182",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-183",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-184",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-185",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-186",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-187",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-188",
+      "gate_result": "enter",
+      "experiment_variant": "treatment"
+    },
+    {
+      "user_key": "fixture-user-189",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-190",
+      "gate_result": "enter",
+      "experiment_variant": "control"
+    },
+    {
+      "user_key": "fixture-user-191",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-192",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-193",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-194",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-195",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-196",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-197",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-198",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-199",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    },
+    {
+      "user_key": "fixture-user-200",
+      "gate_result": "outside_ramp",
+      "experiment_variant": null
+    }
+  ]
+}

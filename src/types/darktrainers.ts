@@ -142,6 +142,38 @@ export const VIP_ROSTER: IdentifiedUserProfile[] = [
   },
 ];
 
+/**
+ * Grid CTA program examples — one user per decision outcome, READ from the
+ * first `scripts/bucket-snapshot.ts` run (label `10pct`, 2026-12-08, gate at
+ * 10% enter, experiment `grid-cta-copy-export` running). Never assumed: if the
+ * holdout segment or the experiment is ever recreated, re-run the snapshot and
+ * replace these. The labels describe that run; at 0% the control/treatment
+ * users show `outside_ramp` (their arm is kept, just not served), while the
+ * held-out user stays held out at every ramp.
+ */
+function gridCtaFixture(key: string, label: string): IdentifiedUserProfile {
+  return {
+    anonymous: false,
+    key,
+    name: label,
+    email: `${key}@example.com`,
+    country: 'US',
+    state: 'CA',
+    memberTier: 'standard',
+    memberSince: '2024-01-01',
+    lifetimeSpend: 0,
+    preferredCategory: 'lifestyle',
+    earlyAccessEnabled: false,
+  };
+}
+
+export const GRID_CTA_FIXTURE_ROSTER: IdentifiedUserProfile[] = [
+  gridCtaFixture('fixture-user-060', 'Grid CTA: held out'),
+  gridCtaFixture('fixture-user-001', 'Grid CTA: outside ramp'),
+  gridCtaFixture('fixture-user-014', 'Grid CTA: control'),
+  gridCtaFixture('fixture-user-011', 'Grid CTA: treatment'),
+];
+
 export function newAnonymousKey(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
     return crypto.randomUUID();

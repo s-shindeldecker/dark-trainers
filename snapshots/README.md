@@ -1,0 +1,1 @@
+Bucket snapshots for the grid CTA program holdout: the gate result and experiment arm for 200 fixture users (`fixture-user-001`…`200`) at a given ramp, from the production flags — regenerate with `npx tsx scripts/bucket-snapshot.ts <label>` (this sends real production evaluation events).

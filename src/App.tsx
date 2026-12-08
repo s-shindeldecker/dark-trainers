@@ -9,6 +9,7 @@ import { CartProvider, useCart } from './context/CartContext';
 import { VipModalProvider, useVipModal } from './context/VipModalContext';
 import { ExposureLogProvider } from './context/ExposureLog';
 import { ServerSearchLogProvider } from './context/ServerSearchLog';
+import { GridCtaDecisionProvider } from './context/GridCtaDecision';
 import { useFeatureFlag } from './hooks/useFeatureFlag';
 import { LD_FLAGS } from './lib/ldFlagKeys';
 import { HeroSection } from './components/Hero/HeroSection';
@@ -133,11 +134,13 @@ function AppWithLd() {
     <LDContextProvider>
       <ExposureLogProvider>
         <ServerSearchLogProvider>
-          <VipModalProvider>
-            <CartProvider>
-              <AppShell />
-            </CartProvider>
-          </VipModalProvider>
+          <GridCtaDecisionProvider>
+            <VipModalProvider>
+              <CartProvider>
+                <AppShell />
+              </CartProvider>
+            </VipModalProvider>
+          </GridCtaDecisionProvider>
         </ServerSearchLogProvider>
       </ExposureLogProvider>
     </LDContextProvider>

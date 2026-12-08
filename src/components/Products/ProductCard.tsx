@@ -5,6 +5,7 @@ import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { LD_FLAGS } from '../../lib/ldFlagKeys';
 import { useUser } from '../../context/UserContext';
 import { isIdentifiedUser } from '../../types/darktrainers';
+import { BASELINE_COPY, type GridCtaCopy } from '../../lib/gridCtaCopy';
 
 const Card = styled.article`
   background: #111;
@@ -199,6 +200,12 @@ interface ProductCardProps {
     price: number;
     _purchasable?: boolean;
   }>;
+  /**
+   * CTA copy served by POST /api/grid-cta (the grid-cta-gate → grid-cta-copy
+   * server decision). Omitted → baseline, which is also what renders before the
+   * decision arrives. The card never reads either flag itself.
+   */
+  ctaCopy?: GridCtaCopy;
 }
 
 export function ProductCard({
@@ -208,6 +215,7 @@ export function ProductCard({
   purchasable = true,
   line,
   variants,
+  ctaCopy = BASELINE_COPY,
 }: ProductCardProps) {
   const { value: showVipPricing } = useFeatureFlag(LD_FLAGS.showVipPricing, false);
   const { value: showDropToNonVip } = useFeatureFlag(LD_FLAGS.showDropExclusiveProducts, false);
@@ -276,7 +284,7 @@ export function ProductCard({
           <Locked>VIP early access — sign in as VIP or upgrade to view.</Locked>
         ) : (
           <Cta to={`${linkBase}/${product.id}`} onClick={() => onSelect?.(product)}>
-            {isLine ? 'Shop the line' : 'View drop'}
+            {isLine ? ctaCopy.lineCta : ctaCopy.productCta}
           </Cta>
         )}
       </Body>
